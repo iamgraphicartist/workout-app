@@ -44,7 +44,7 @@ window.COACH={
   "steps": [
    "Sit on the bench with the dumbbells upright on your thighs, then lie back with them.",
    "Plant your feet and pull your shoulder blades back and down.",
-   "Start with the dumbbells above your chest, arms straight.",
+   "Start with the dumbbells above your shoulders, arms straight.",
    "Lower to the sides of your chest, elbows about 45 degrees from your body.",
    "Press up. To finish, bring them to your chest and sit up, or lower them to the floor."
   ],
@@ -167,7 +167,7 @@ window.COACH={
    "calves"
   ],
   "steps": [
-   "Stand tall, feet hip width, near a wall if you need balance.",
+   "Stand tall, feet hip width. Start with no weight, then add a dumbbell in each hand once steady.",
    "Step one foot straight back and land on the ball of that foot.",
    "Lower until your back knee is just above the floor.",
    "Push through your whole front foot to step back to standing.",
@@ -308,8 +308,8 @@ window.COACH={
   ],
   "steps": [
    "Use a solid low step, about shin height or lower. Test it does not move.",
-   "Put your whole foot on the step.",
-   "Lean forward slightly and push through that foot to stand up.",
+   "Put your whole foot on the step. Start with no weight, then hold dumbbells once steady.",
+   "Lean forward until your weight is over that foot, then push through it to stand up.",
    "Step down slowly with the other leg. Do all reps, then swap."
   ],
   "mistakes": [
@@ -337,7 +337,7 @@ window.COACH={
    "calves"
   ],
   "steps": [
-   "Push the bench against a wall and stand a long step in front of it, facing away.",
+   "Push the bench against a wall and stand a long step in front of it, facing away. Start with no weight, then add dumbbells once steady.",
    "Rest the top of one foot on the bench.",
    "Lower straight down with most of your weight on the front foot.",
    "Push through the front foot to stand. Finish the side, then swap."
@@ -367,7 +367,7 @@ window.COACH={
   ],
   "steps": [
    "Sit on the floor with the dumbbells in your lap, then lie back with them.",
-   "Bend your knees, feet flat, and hold the weights over your chest.",
+   "Bend your knees, feet flat, and hold the weights above your shoulders.",
    "Lower until your upper arms touch the floor gently.",
    "Pause for a second, then press up.",
    "To finish, lower the weights beside you one at a time."
@@ -526,7 +526,7 @@ window.COACH={
   ],
   "also": [],
   "steps": [
-   "Stand tall near a wall, feet hip width.",
+   "Stand tall, feet hip width, dumbbells at your sides, or one hand on a wall.",
    "Push through your big toes and lift your heels as high as you can.",
    "Pause for 1 second at the top.",
    "Lower your heels slowly to the floor."
@@ -589,7 +589,7 @@ window.COACH={
   "steps": [
    "Lie on your side with your elbow under your shoulder.",
    "Stack your feet, or put the top foot in front.",
-   "Lift your hips until your body is a straight line.",
+   "Lift your hips until your body is a straight line. Reach your top arm up, or rest it on your hip.",
    "Hold, lower gently, then swap sides."
   ],
   "mistakes": [
@@ -679,7 +679,7 @@ window.COACH={
    "shoulders"
   ],
   "steps": [
-   "Learn the swing first. Place the kettlebell just in front of you.",
+   "Learn the swing first. Place the kettlebell on the floor between your feet, level with your toes.",
    "Push your hips back and swing it between your legs with one hand.",
    "Snap your hips forward and keep your elbow close to your ribs.",
    "Slide your hand around the handle so the bell settles on your forearm.",
@@ -767,7 +767,7 @@ window.COACH={
    "abs"
   ],
   "steps": [
-   "Clear the space in front. Stand with the kettlebell a foot ahead, feet wide.",
+   "Clear the space in front. Stand with the kettlebell a foot ahead, feet wide. The picture shows the swing once it is moving.",
    "Push your hips back, flatten your back and grip with both hands.",
    "Pull the bell back high between your thighs.",
    "Snap your hips forward to stand tall. Let the bell float to chest height at most.",

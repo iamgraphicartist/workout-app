@@ -3,38 +3,38 @@ import * as T from 'three';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),K=.01142,HK=.0102,D=Math.PI/180;
 /* what the flat drawing cannot say: hand width (hx), stance (sx), toes out, elbow flare (ep), palm turn (tw), camera angle (az), head pitch (hp) */
 const E={
-'Goblet squat':{hx:.05,sx:.2,toe:24,ep:.35,head:[0,-15],G:'horns',C:[[0,-.03,.20],[0,-.03,.21]],tilt:[16,16],az:34},
-'Dumbbell bench press':{hx:[.25,.35],ep:.8,th:[1,0,0],sx:.2,head:[-6,-6],az:36,el:20},
-'One-arm row':{hx:[.27,.27],sx:.14,az:28,flatL:1,head:[-14,-14]},
-'Romanian deadlift':{h:[[11,49],null],hx:.28,th:[1,0,.2],sx:.13,az:46},
+'Goblet squat':{hx:.05,sx:.2,toe:24,ep:.35,head:[0,-15],G:'horns',C:[[0,-.03,.168],[0,-.06,.095]],tilt:[10,10],az:34},
+'Dumbbell bench press':{hx:[.25,.37],ep:.8,th:[1,0,0],sx:.2,head:[-6,-6],az:36,el:20},
+'One-arm row':{hx:[.27,.31],sx:.14,az:28,flatL:1,head:[-14,-14]},
+'Romanian deadlift':{h:[[13,49.2],[-6,49.6]],hx:.30,th:[1,0,.2],sx:.13,az:28},
 'Plank':{hx:.19,az:30,hp:-8,flat:1,toes:1},
-'Reverse lunge':{hx:.25,toes:1,lift:.07,az:40},
-'Split squat':{G:'hips',hx:.19,ep:1.4,toes:1,az:40},
-'Seated shoulder press':{hx:[.38,.28],ep:1,th:[1,0,0],sx:.2,az:46},
-'Bent-over row':{h:[[4,50],null],hx:[.265,.29],th:[.8,0,.6],sx:.13,az:52},
-'Hip thrust':{G:'ends',off:[[.055,.225],[-.07,.145]],head:[0,18],sx:.17,ep:[1.9,1],az:32},
+'Reverse lunge':{hx:.315,toes:1,lift:[0,.07,.015,0,0,0],az:20},
+'Split squat':{G:'hips',hx:.19,ep:1.4,toes:1,az:20},
+'Seated shoulder press':{hx:[.38,.28],ep:1,th:[1,0,0],sx:.2,az:68},
+'Bent-over row':{h:[[4,50.4],null],hx:[.29,.30],th:[.05,0,1],sx:.13,az:28},
+'Hip thrust':{G:'ends',off:[[.055,.303],[-.08,.182]],head:[5,38],sx:.17,ep:[1.9,1],az:48,el:24},
 'Dead bug':{hx:.18,az:32,el:18,th:[.2,0,1]},
-'Step-up':{hx:.25,az:16},
-'Bulgarian split squat':{hx:.25,az:38},
-'Floor press':{h:[[2,-50],[21,-12.9]],hx:[.25,.35],ep:.8,th:[1,0,0],sx:.17,az:36,el:18},
-'Push-up':{hx:[.27,.27],ep:.42,flat:1,toes:1,az:32,hp:-10},
+'Step-up':{hx:.315,az:16},
+'Bulgarian split squat':{hx:.315,az:20},
+'Floor press':{h:[[1,-51.2],[14,-13.9]],hx:[.25,.38],ep:.8,th:[1,0,0],sx:.17,az:36,el:18},
+'Push-up':{hx:[.36,.36],ep:[.42,.4],flat:1,toes:1,az:32,hp:-10},
 'Dumbbell pullover':{G:'cradle',hx:.07,sx:.2,ep:.5,head:[-6,-6],az:34,el:24},
-'Biceps curl':{hx:[.24,.23],th:[-1,0,0],az:48},
-'Triceps extension':{G:'cradle',rch:.035,hx:.08,ep:.45,az:62},
+'Biceps curl':{hx:[.30,.25],th:[-1,0,0],az:48},
+'Triceps extension':{G:'cradle',rch:.035,hx:.08,ep:.45,az:40},
 'Lateral raise':{sx:.13,P:[[.06,-.5,.03],[.5,-.02,.10]],pole:{R:[[-.3,0,-1],[0,.35,-1]],L:[[.3,0,-1],[0,.35,-1]]},th:[.42,0,.9],ep:.1,az:74},
-'Calf raise':{hx:.25,toes:1,az:26},
-'Suitcase carry':{hx:.33,az:42},
+'Calf raise':{hx:.30,toes:1,az:12,el:4},
+'Suitcase carry':{hx:.33,az:42,soft:.988},
 'Side plank':{az:14,el:10},
 'Glute bridge':{h:[[48.5,8.5],[48.85,8.5]],ep:.05,hx:.29,sx:.15,az:30,el:12,flat:1},
-'Kettlebell deadlift':{h:[[-13,46.5],[12,45.8]],hx:.041,sx:.21,toe:16,two:1,az:44},
-'Kettlebell clean':{h:[[0,47.5],[-34,36],[-7,49.5],[17,33],[14,3]],LP:[[.07,-.50,.02],[.09,-.47,-.14],[.08,-.5,-.08],[.06,-.5,-.04],[.05,-.5,.03]],hx:[.04,.03,.03,.09,.23],sx:.2,toe:14,th:[[1,0,0],[1,0,0],[1,0,0],[1,0,0],[.5,0,-.85]],kd:[[0,-1,0],[0,-.5,-1],[0,-1,-.15],[0,-1,.55],[0,-1,.3]],rack:1,az:44},
-'Kettlebell overhead press':{h:[[14,3],[0,-51]],LP:[[.05,-.5,.03],[.05,-.5,.03]],hx:[.23,.21],sx:.15,th:[[.5,0,-.85],[.95,0,-.3]],rack:2,az:46},
-'Kettlebell halo':{P:[[-.1,-.1,.2],[-.1,.2,.05],[-.1,.15,-.2]],sx:.15,G:'horns',ring:[[0,-.13,.26],[90,.15,.30],[180,.17,.25]],pole:{R:[[-.5,-.9,0],[-1,-.5,0],[-.8,.5,.8]],L:[[.5,-.9,0],[.7,-.4,1],[1.1,.3,.8]]},tilt:[20,95,180],ep:[.5,1.7,.8],az:60},
-'Kettlebell swing':{h:[[-33,35],[47,8]],hx:.041,sx:.22,toe:16,two:1,kd:[[0,-.5,-1],[0,-.25,1]],az:36},
-'March on the spot':{soft:.976,hx:.29,ep:.7,az:60},
+'Kettlebell deadlift':{h:[[-2.5,45.7],[12,46.5]],hx:.041,sx:.21,toe:16,two:1,az:44},
+'Kettlebell clean':{h:[[0,48],[-32,34],[1,45.5],[9,35.500],[15.4,18.6],[14,3]],LP:[[.07,-.50,.02],[.09,-.47,-.14],[.08,-.5,-.08],[.06,-.5,-.04],[.05,-.5,.0],[.05,-.5,.03]],hx:[.04,.03,.03,.12,.25,.23],sx:.2,toe:14,th:[[1,0,0],[1,0,0],[1,0,0],[1,0,0],[.78,.61,-.63],[.5,0,-.85]],kd:[[0,-1,0],[0,-.5,-1],[0,-1,-.1],[0,-1,.35],[-.05,-.7,-.07],[-.79,.175,-.588]],level:[1,1,1,.6,0,0],az:44},
+'Kettlebell overhead press':{h:[[14,3],[15,-11],[11,-29],[0,-51]],LP:[[.05,-.5,.03],[.05,-.5,.03],[.05,-.5,.03],[.05,-.5,.03]],hx:[.23,.28,.30,.21],sx:.15,ep:[.25,.8,.8,.3],th:[[.5,0,-.85],[.7,0,-.7],[.9,0,-.45],[.95,0,-.3]],rack:2,az:72},
+'Kettlebell halo':{P:[[-.1,-.1,.2],[-.1,.2,.05],[-.1,.15,-.2]],sx:.15,G:'horns',ring:[[0,-.13,.26],[90,.15,.30],[180,.17,.25]],pole:{R:[[-.5,-.9,0],[-1,-.5,0],[-.8,.5,.8]],L:[[.5,-.9,0],[.7,-.4,1],[1.1,.3,.8]]},tilt:[20,95,180],ep:[.5,1.7,.8],az:60,el:23},
+'Kettlebell swing':{h:[[-36.5,30.3],[-24,40.8],[2,47.4],[34,33],[46.8,7.5]],hx:.041,sx:.22,toe:16,two:1,kd:[[0,-.5,-1],[0,-1,-.75],[0,-1,-.05],[0,-1,.8],[0,-.25,1]],az:36},
+'March on the spot':{soft:.992,hx:.29,ep:.7,az:60},
 'Well done':{sx:.13,az:68,P:[[.2,.33,.1],[.15,.44,.05]],LP:[[.1,-.49,.04],[.11,-.48,.03]],fist:'R',pole:{R:[[-1,-.3,.2],[-1,-.2,.2]],L:[[.3,0,-1],[.3,0,-1]]},th:[-.6,0,-.8],ep:.3},
-'Breathe':{hx:.3,sx:.12,az:60},
-'Walk':{hx:.27,ep:.4,sx:.08,az:48,soft:.985},
+'Breathe':{hx:.32,sx:.12,az:60},
+'Walk':{hx:.27,ep:.4,sx:.08,az:48,soft:.986},
 'Overhead reach':{sx:.13,P:[[.09,-.5,.03],[.5,-.02,.08],[.13,.5,.02]],pole:{R:[[-.3,0,-1],[0,-.2,-1],[-1,0,-.4]],L:[[.3,0,-1],[0,-.2,-1],[1,0,-.4]]},th:[.42,0,.9],ep:.1,az:74},
 'Bodyweight squat':{hx:.19,sx:.2,toe:24,ep:.35,head:[0,-15],az:34},
 'Zwift ride':{bike:1,az:28,el:9},
@@ -52,7 +52,7 @@ export async function create(canvas,{size}={}){
  const len=(a,b)=>rest[a].p.distanceTo(rest[b].p),LU=len('UpperArm_R','ForeArm_R'),LF=len('ForeArm_R','Hand_R'),LT=len('Thigh_R','Shin_R'),LS=len('Shin_R','Foot_R'),SX=Math.abs(rest.UpperArm_R.p.x),ANK=rest.Foot_R.p.y;
  const setW=(b,q)=>{const p=b.parent.getWorldQuaternion(new T.Quaternion()).invert();b.quaternion.copy(p.multiply(q));b.updateMatrixWorld(true)};
  const orient=(n,s,dir,pole,tw=0)=>{const q=frame(dir,pole);if(tw)q.premultiply(new T.Quaternion().setFromAxisAngle(dir.clone().normalize(),tw));q.multiply(RF[n+s]).multiply(rest[n+'_'+s].q);setW(B[n+'_'+s],q)};
- const ik=(S,Tg,a,b,pole,soft)=>{const d=Tg.clone().sub(S);let L=d.length();if(soft){const m=(a+b)*.998,k=m*.965;if(L>k)L=k+(m-k)*(1-Math.exp((k-L)/(m-k)))}d.normalize();L=Math.min(Math.max(L,Math.abs(a-b)+.02),(a+b)*.998);const u=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(0,a*a-u*u)),p=pole.clone().addScaledVector(d,-pole.dot(d)).normalize();return{j:S.clone().addScaledVector(d,u).addScaledVector(p,h),e:S.clone().addScaledVector(d,L)}};
+ const ik=(S,Tg,a,b,pole,soft)=>{const d=Tg.clone().sub(S);let L=d.length();if(soft){const m=(a+b)*.998,k=m*.987;if(L>k)L=k+(m-k)*(1-Math.exp((k-L)/(m-k)))}d.normalize();L=Math.min(Math.max(L,Math.abs(a-b)+.02),(a+b)*.998);const u=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(0,a*a-u*u)),p=pole.clone().addScaledVector(d,-pole.dot(d)).normalize();return{j:S.clone().addScaledVector(d,u).addScaledVector(p,h),e:S.clone().addScaledVector(d,L)}};
 
  /* ---- paint: one light, two tones per colour ---- */
  const PAL={skin:['#ffb892','#f39c75'],skinF:['#f5a981','#e58d67'],top:['#ff4b1f','#dc3410'],slv:['#ff4b1f','#dc3410'],slvF:['#ee4217','#cf2e0c'],topF:['#ee4217','#cf2e0c'],trim:['#c92b08','#b02405'],sho:['#26305f','#1b2349'],shoF:['#212a55','#181f42'],hem:['#8ea6ec','#7a92da'],shoe:['#26305f','#1b2349'],sole:['#d3def9','#b4c4ee'],sock:['#9fb3f0','#8398df'],hair:['#232a50','#181d3c'],ink:['#1c2244','#1c2244'],kit:['#b9c2d3','#7f8aa5'],kitF:['#a2acc0','#717c97'],steel:['#26305f','#1b2349'],pad:['#4a5aa8','#37458a'],leg:['#8396c8','#6b7fb5'],nose:['#fbac85','#e98e68']};
@@ -154,7 +154,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 p=(iM*vec4(vW,1.))
  /* bike on a direct-drive trainer */
  const bikeG=new T.Group();sc.add(bikeG);{const paintM=FM.frame,rub=FM.steel;
   const tube=(a,b,ra,rb,mt)=>{const d=b.clone().sub(a),o=msh(new T.CylinderGeometry(rb,ra,d.length(),20),mt);o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());bikeG.add(o);return o};
-  const bb=V(0,.29,0),st=V(0,.80,-.165),ht=V(0,.86,.385),hb=V(0,.70,.455),ax=V(0,.335,-.41),fx=V(0,.335,.70),sd=V(0,.965,-.215);
+  const bb=V(0,.29,0),st=V(0,.80,-.165),ht=V(0,.86,.385),hb=V(0,.70,.455),ax=V(0,.335,-.41),fx=V(0,.335,.70),sd=V(0,.897,-.215);
   tube(bb,st,.018,.016,paintM);tube(st,ht,.016,.018,paintM);tube(bb,hb,.026,.024,paintM);tube(hb,ht,.024,.022,paintM);tube(st,sd,.013,.013,rub);
   for(const x of[-1,1]){tube(V(x*.02,.29,0),V(x*.065,.335,-.41),.011,.009,paintM);tube(V(x*.02,.78,-.16),V(x*.065,.335,-.41),.008,.008,paintM);tube(V(x*.028,.69,.46),V(x*.052,.335,.70),.015,.010,rub)}
   const w=new T.Group();w.position.copy(fx);w.add(msh(new T.TorusGeometry(.325,.014,16,80).rotateY(Math.PI/2),rub),msh(new T.TorusGeometry(.298,.017,12,80).rotateY(Math.PI/2),iron),msh(new T.CylinderGeometry(.02,.02,.1,16).rotateZ(Math.PI/2),chrome));for(let i=0;i<18;i++){const c=msh(new T.CylinderGeometry(.0013,.0013,.28,5),chrome);c.position.y=.15;const g=new T.Group();g.add(c);g.rotation.x=i*Math.PI/9;w.add(g)}bikeG.add(w);
@@ -162,7 +162,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 p=(iM*vec4(vW,1.))
   const fly=msh(new T.CylinderGeometry(.155,.155,.075,48).rotateZ(Math.PI/2),iron);fly.position.set(.09,.30,-.41);const cap=msh(new T.CylinderGeometry(.115,.115,.08,48).rotateZ(Math.PI/2),frameM);cap.position.copy(fly.position);const bd=msh(new T.BoxGeometry(.12,.3,.2),iron);bd.position.set(.0,.19,-.43);bikeG.add(fly,cap,bd);for(const x of[-1,1])tube(V(0,.05,-.42),V(x*.36,.022,-.54),.024,.02,iron);tube(V(0,.05,-.42),V(0,.022,-.08),.024,.02,iron);
   const cog=msh(new T.CylinderGeometry(.045,.045,.03,24).rotateZ(Math.PI/2),chrome);cog.position.set(-.05,.335,-.41);bikeG.add(cog);
   /* saddle, bar */
-  const sa=msh(new T.CapsuleGeometry(.03,.2,8,20).rotateX(Math.PI/2),rub);sa.scale.set(1,.6,1);sa.position.set(0,.98,-.17);const sb=msh(new T.SphereGeometry(.07,24,16),rub);sb.scale.set(1,.32,.8);sb.position.set(0,.985,-.27);bikeG.add(sa,sb);
+  const sa=msh(new T.CapsuleGeometry(.03,.2,8,20).rotateX(Math.PI/2),rub);sa.scale.set(1,.6,1);sa.position.set(0,.912,-.17);const sb=msh(new T.SphereGeometry(.07,24,16),rub);sb.scale.set(1,.32,.8);sb.position.set(0,.917,-.27);bikeG.add(sa,sb);
   tube(ht,V(0,.985,.36),.017,.017,rub);tube(V(0,.985,.36),V(0,1.0,.43),.016,.016,rub);tube(V(-.2,1.0,.43),V(.2,1.0,.43),.0135,.0135,rub);for(const x of[-1,1]){const cv=new T.CatmullRomCurve3([V(x*.2,1.0,.43),V(x*.2,1.0,.5),V(x*.2,.95,.545),V(x*.2,.885,.52),V(x*.2,.865,.45),V(x*.2,.865,.41)]);bikeG.add(msh(new T.TubeGeometry(cv,30,.0135,12),rub));const hd=msh(new T.CapsuleGeometry(.016,.055,6,14).rotateX(Math.PI/2-.5),rub);hd.position.set(x*.2,1.025,.52);bikeG.add(hd)}
   const cr=new T.Group();cr.position.copy(bb);const ring=msh(new T.TorusGeometry(.095,.007,8,60).rotateY(Math.PI/2),chrome);ring.position.x=-.05;cr.add(ring);for(let i=0;i<4;i++){const a=msh(new T.BoxGeometry(.008,.19,.018),iron);a.position.x=-.05;a.rotation.x=i*Math.PI/4;cr.add(a)}for(const x of[-1,1]){const a=msh(new T.BoxGeometry(.018,.19,.030),FM.kit);a.position.set(x*.075,x*.085,0);cr.add(a)}bikeG.add(cr);bikeG.userData.crank=cr;for(const S of['R','L']){const p=msh(new T.BoxGeometry(.125,.022,.085),FM.kit);bikeG.userData['p'+S]=p;bikeG.add(p)}
   for(const y of[-.09,.09]){const a=V(-.05,.29+y,0),b=V(-.05,.335+y*.5,-.41);tube(a,b,.004,.004,chrome)}}
@@ -178,23 +178,23 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 p=(iM*vec4(vW,1.))
  function reset(){for(const k in B){B[k].position.copy(rest[k].l);B[k].quaternion.copy(rest[k].lq)}for(const k in props)props[k].visible=false}
  function pivot(p,q){B.Pelvis.position.copy(p);B.Pelvis.quaternion.copy(q).multiply(rest.Pelvis.q);root.updateMatrixWorld(true)}
  const rotW=(n,ax,d)=>{const q=wq(B[n]);q.premultiply(new T.Quaternion().setFromAxisAngle(ax,d*D));setW(B[n],q)};
- function rider(t){reset();const a=t*Math.PI*2,q=new T.Quaternion().setFromAxisAngle(V(1,0,0),36*D);pivot(V(0,1.03,-.25),q);rotW('Neck',V(1,0,0),-24);
-  bikeG.userData.crank.rotation.x=a;for(const S of['R','L']){const sg=S==='R'?-1:1,ph=a+(S==='R'?0:Math.PI),pd=V(sg*.125,.29-Math.cos(ph)*.17,-Math.sin(ph)*.17),pit=(18-10*Math.cos(ph))*D,hip=wp(B['Thigh_'+S]),tq=new T.Quaternion().setFromAxisAngle(V(1,0,0),pit),an=pd.clone().add(V(0,.0125+ANK,-.145).applyQuaternion(tq)),dz=an.z-hip.z,dy=hip.y-an.y,L=ik(hip,an,LT,LS,V(0,dz,dy).normalize()),pol=V(0,dz,dy);
+ function rider(t){reset();const a=t*Math.PI*2,q=new T.Quaternion().setFromAxisAngle(V(1,0,0),36*D);pivot(V(0,1.075,-.25),q);rotW('Neck',V(1,0,0),-24);
+  bikeG.userData.crank.rotation.x=a;for(const S of['R','L']){const sg=S==='R'?-1:1,ph=a+(S==='R'?0:Math.PI),pd=V(sg*.125,.29-Math.cos(ph)*.17,-Math.sin(ph)*.17),pit=(18+12*Math.sin(ph))*D,hip=wp(B['Thigh_'+S]),tq=new T.Quaternion().setFromAxisAngle(V(1,0,0),pit),an=pd.clone().add(V(0,.0125+ANK,-.145).applyQuaternion(tq)),dz=an.z-hip.z,dy=hip.y-an.y,L=ik(hip,an,LT,LS,V(0,dz,dy).normalize()),pol=V(0,dz,dy);
    orient('Thigh',S,L.j.clone().sub(hip),pol);orient('Shin',S,L.e.clone().sub(L.j),pol);setW(B['Foot_'+S],new T.Quaternion().setFromAxisAngle(V(1,0,0),pit).multiply(rest['Foot_'+S].q));bikeG.userData['p'+S].position.copy(pd);bikeG.userData['p'+S].quaternion.copy(tq);
-   const sh=wp(B['UpperArm_'+S]),dd=V(0,-.10,1).normalize(),pw=V(0,-1,-.10).normalize(),tg=V(sg*.150,1.0,.43).addScaledVector(dd,-.088).addScaledVector(pw,-.03),u=ik(sh,tg,LU,LF,V(sg*.35,-1,-.3));LOG[S]={fd:u.e.clone().sub(u.j).normalize(),hd:dd,tp:V(-sg,0,0),ua:u.j.clone().sub(sh).normalize(),want:tg,got:u.e};limb(S,sh,u.j,u.e,V(sg*.35,-1,-.3),V(sg*.6,-1,-.2));orient('Hand',S,dd,V(sg,0,0));curl(S,1);fst[S]=1}}
+   const sh=wp(B['UpperArm_'+S]),dd=V(0,-.10,1).normalize(),pw=V(0,-1,-.10).normalize(),tg=V(sg*.2,1.035,.455).addScaledVector(dd,-.088).addScaledVector(pw,-.03),u=ik(sh,tg,LU,LF,V(sg*.35,-1,-.3));LOG[S]={fd:u.e.clone().sub(u.j).normalize(),hd:dd,tp:V(-sg,0,0),ua:u.j.clone().sub(sh).normalize(),want:tg,got:u.e};limb(S,sh,u.j,u.e,V(sg*.35,-1,-.3),V(sg*.6,-1,-.2));orient('Hand',S,dd,V(sg,0,0));curl(S,1);fst[S]=1}}
  function standing(){reset();pivot(rest.Pelvis.p,new T.Quaternion());for(const S of['R','L']){const sg=S==='R'?-1:1,sh=wp(B['UpperArm_'+S]);limb(S,sh,sh.clone().add(V(sg*.09,-.24,-.01)),sh.clone().add(V(sg*.15,-.49,.05)),V(sg*.5,0,-1),V(sg*.6,0,-.8));curl(S,.4)}}
- function sideplank(t){reset();const th=(31.5+(11.5-31.5)*t)*D,tl=(4+(14.7-4)*t)*D,up=a=>V(0,Math.sin(a),Math.cos(a)),fr=V(-1,0,0),bas=u=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(V().crossVectors(u,fr),u,fr)),ul=up(tl),ut=up(th),leg=(LT+LS)*.995,q=bas(ut),ql=bas(ul);
+ function sideplank(t){reset();const th=(31.5+(13.5-31.5)*t)*D,tl=(4+(13.5-4)*t)*D,up=a=>V(0,Math.sin(a),Math.cos(a)),fr=V(-1,0,0),bas=u=>new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(V().crossVectors(u,fr),u,fr)),ul=up(tl),ut=up(th),leg=(LT+LS)*.995,q=bas(ut),ql=bas(ul);
   pivot(V(0,.085+leg*Math.sin(tl)+.07,-.35+leg*(Math.cos(tl)-1)),q);{const dy=.085+leg*Math.sin(tl)-wp(B.Thigh_L).y;pivot(wp(B.Pelvis).add(V(0,dy,0)),q)}let low;
   for(const S of['L','R']){const hip=wp(B['Thigh_'+S]);let dn=ul.clone().negate();if(S==='L')low=hip.clone().addScaledVector(dn,LT+LS);else dn=low.clone().add(V(0,.09,0)).sub(hip).normalize();orient('Thigh',S,dn,fr);orient('Shin',S,dn,fr);setW(B['Foot_'+S],bas(dn.clone().negate()).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),.12)).multiply(rest['Foot_'+S].q))}
-  let sh=wp(B.UpperArm_L),e=V(sh.x,.045,sh.z);limb('L',sh,e,e.clone().add(V(-.7,-.02,1)),V(1,0,0),V(0,-1,0));orient('Hand','L',V(-.7,-.02,1),V(0,-1,0));curl('L',.9);fst.L=1;sh=wp(B.UpperArm_R);limb('R',sh,sh.clone().add(V(0,1,0)),sh.clone().add(V(0,2,0)),V(1,0,0),V(1,0,0))}
+  let sh=wp(B.UpperArm_L),e=V(sh.x,.045,sh.z);limb('L',sh,e,e.clone().add(V(-.7,.03,1)),V(1,0,0),V(0,-1,0));orient('Hand','L',V(-.7,-.02,1),V(0,-1,0));curl('L',.9);fst.L=1;sh=wp(B.UpperArm_R);limb('R',sh,sh.clone().add(V(0,1,0)),sh.clone().add(V(0,2,0)),V(1,0,0),V(1,0,0))}
  const fst={R:0,L:0},LOG={};let hold_=null;
  const HV=[];B.Head.updateWorldMatrix(true,true);B.Head.traverse(o=>{if(!o.isMesh)return;const a=o.geometry.attributes.position,M=B.Head.matrixWorld.clone().invert().multiply(o.matrixWorld);for(let i=0;i<a.count;i+=5)HV.push(V().fromBufferAttribute(a,i).applyMatrix4(M))});
  const LIE=['Dumbbell bench press','Dumbbell pullover','Floor press','Dead bug','Glute bridge','Hip thrust'],lowH=()=>{B.Neck.updateWorldMatrix(true,true);let y=9;const q=V();for(const v of HV)y=Math.min(y,q.copy(v).applyMatrix4(B.Head.matrixWorld).y);return y};
- function restHead(tt){if(!LIE.includes(name))return;const want=(m.b?(182-m.b[1])*K:0)-.004,n0=wq(B.Neck).clone(),h0=wq(B.Head).clone(),ax=V(1,0,0),go=w=>{setW(B.Neck,new T.Quaternion().setFromAxisAngle(ax,w).multiply(n0));setW(B.Head,new T.Quaternion().setFromAxisAngle(ax,w*.45).multiply(h0))};let a=-75*D,b=40*D;for(let i=0;i<11;i++){const w=(a+b)/2;go(w);lowH()>want?b=w:a=w}let k=name==='Hip thrust'?Math.max(0,Math.min(1,(tt-.2)/.8)):1;k=k*k*(3-2*k);if(k<1)go((a+b)/2*k);RH=(a+b)/2/D}
+ function restHead(tt){if(!LIE.includes(name)||name==='Hip thrust')return;const want=(m.b?(182-m.b[1])*K:0)-.004,n0=wq(B.Neck).clone(),h0=wq(B.Head).clone(),ax=V(1,0,0),go=w=>{setW(B.Neck,new T.Quaternion().setFromAxisAngle(ax,w).multiply(n0));setW(B.Head,new T.Quaternion().setFromAxisAngle(ax,w*.45).multiply(h0))};let a=-75*D,b=40*D;for(let i=0;i<11;i++){const w=(a+b)/2;go(w);lowH()>want?b=w:a=w}let k=name==='Hip thrust'?Math.max(0,Math.min(1,(tt-.2)/.8)):1;k=k*k*(3-2*k);if(k<1)go((a+b)/2*k);RH=(a+b)/2/D}
  let RH=0;
  function pose(tt){fst.R=fst.L=0;pose_(tt);restHead(tt);hand('R',fst.R);hand('L',fst.L);wrap_();ground()}
  function pose_(tt){bikeG.visible=!!ex.bike;if(ex.bike)return rider(tt);if(ex.body)return standing();if(name==='Side plank')return sideplank(tt);
-  const P=m.P,N=P.length-1,s=N<1?0:Math.min(N-1,Math.floor(tt*N)),t=N<1?0:tt*N-s,A=P[s],Z=P[s+1]??A,fr=!!m.front,st=fr?{x:100,y:100,a:0,f:[101,176],ff:[94,176],tn:[13,3],tf:[13,3]}:0,o={};
+  const P=m.P,N=P.length-1,s=N<1?0:Math.min(N-1,Math.floor(tt*N)),t=N<1?0:tt*N-s,A=P[s],Z=P[s+1]??A,fr=!!m.front,st=fr?{x:100,y:m.sy??100,a:0,f:[101,176],ff:[94,176],tn:[13,3],tf:[13,3]}:0,o={};
   for(const k of['x','y','a','f','ff','tn','tf'])o[k]=fr?st[k]:N>1&&P.every(p=>p[k]!=null)?run(i=>P[i][k],N,s,t):mix(A[k],Z[k],t);
   for(const k in B){B[k].position.copy(rest[k].l);B[k].quaternion.copy(rest[k].lq)}
   const cor=fr||(Math.abs(o.a)<1&&o.f[1]>175.5&&o.f[1]<176.5)?0:0;
@@ -203,23 +203,25 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 p=(iM*vec4(vW,1.))
   if(ex.hp){const h=wq(B.Neck);h.premultiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),ex.hp*D));setW(B.Neck,h)}
   if(ex.head){const w=kf(ex.head,s,t);const h=wq(B.Neck);h.premultiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),w*D));setW(B.Neck,h)}
   const up=V(0,1,0).applyQuaternion(lean),grip={};hold_=null;const w1=m.w==='db1'&&!m.both;
+  const HS={};for(const S of['R','L']){const sg=S==='R'?-1:1,near=S==='R';
+   let h0,h1;const rel=(Q,i)=>{if(fr){const v=(S==='L'&&ex.LP||ex.P)[i];return V(sg*v[0],v[1],v[2])}if(!near&&ex.LP){const v=ex.LP[i];return V(sg*v[0],v[1],v[2])}const h=ex.h?.[i]?ex.h[i]:near?Q.h:Q.hf,x=kf(ex.hx??SX,i,0);return V(sg*(x-SX),-h[1]*HK,h[0]*HK)};
+   h0=rel(A,s);h1=rel(Z,Math.min(s+1,N));const h=N>1?V(...run(i=>rel(P[i],i).toArray(),N,s,t)).setLength(run(i=>rel(P[i],i).length(),N,s,t)):sl(h0,h1,t);if(ex.two)h.x=h0.x+(h1.x-h0.x)*t;const e=Math.max(0,h.clone().normalize().dot(up));
+   if(e>.2){const c=wq(B['Clavicle_'+S]);c.premultiply(new T.Quaternion().setFromAxisAngle(V(0,0,1).applyQuaternion(lean),sg*(e-.2)*28*D));setW(B['Clavicle_'+S],c)}HS[S]=h}
   for(const S of['R','L']){const sg=S==='R'?-1:1,near=S==='R',side=Math.max(0,1-Math.hypot(o.ff[0]-o.f[0]+7,o.ff[1]-o.f[1])/26),f=near?o.f:[o.ff[0]+7*side*side*(3-2*side),o.ff[1]],tv=near?o.tn:o.tf,sx=ex.sx??.115,hip=wp(B['Thigh_'+S]);
-   const ank=V(sg*sx,(182-f[1])*K+ANK-.0685,(f[0]-100)*K),toe=(ex.toe??6)*D*sg,pit0=Math.atan2(tv[1],tv[0])-Math.atan2(3,13),pc=Math.min(1.2,Math.max(0,pit0)),need=ex.toes?.072*Math.cos(pit0)+.121*Math.sin(Math.max(0,pit0)):-Math.min(...[[-.072,-.085],[-.072,.10],[-.070,.16],[-.048,.215]].map(([y,z])=>y*Math.cos(pit0)-z*Math.sin(pit0)));bend(S,ex.toes?pc:0);if(ex.toes)ank.y=need+(ex.lift&&!near?Math.sin(Math.min(1,Math.max(0,t))*Math.PI)*ex.lift:0);else if(!m.b||f[1]>150)ank.y=Math.max(ank.y,need);const dz=(ank.z-hip.z),dy=(hip.y-ank.y),L=ik(hip,ank,LT,LS,V(Math.sin(toe)*1.1*Math.hypot(dz,dy),dz,dy).normalize());
+   const ank=V(sg*sx,(182-f[1])*K+ANK-.0685,(f[0]-100)*K),toe=(ex.toe??6)*D*sg,pit0=Math.atan2(tv[1],tv[0])-Math.atan2(3,13),pc=Math.min(1.2,Math.max(0,pit0)),need=ex.toes?.072*Math.cos(pit0)+.121*Math.sin(Math.max(0,pit0)):-Math.min(...[[-.072,-.085],[-.072,.10],[-.070,.16],[-.048,.215]].map(([y,z])=>y*Math.cos(pit0)-z*Math.sin(pit0)));bend(S,ex.toes?pc:0);if(ex.toes)ank.y=need+(ex.lift&&!near?kf(ex.lift,s,t):0);else if(!m.b||f[1]>150)ank.y=Math.max(ank.y,need);const dz=(ank.z-hip.z),dy=(hip.y-ank.y),L=ik(hip,ank,LT,LS,V(Math.sin(toe)*1.1*Math.hypot(dz,dy),dz,dy).normalize());
    const pol=V(Math.sin(toe)*1.1*Math.hypot(dz,dy),dz,dy);orient('Thigh',S,L.j.clone().sub(hip),pol);orient('Shin',S,L.e.clone().sub(L.j),pol);
    const pit=Math.atan2(tv[1],tv[0])-Math.atan2(3,13);setW(B['Foot_'+S],new T.Quaternion().setFromAxisAngle(V(0,1,0),toe).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),pit)).multiply(rest['Foot_'+S].q));
    /* arm */
-   let h0,h1;const rel=(Q,i)=>{if(fr){const v=(S==='L'&&ex.LP||ex.P)[i];return V(sg*v[0],v[1],v[2])}if(!near&&ex.LP){const v=ex.LP[i];return V(sg*v[0],v[1],v[2])}const h=ex.h?.[i]?ex.h[i]:near?Q.h:Q.hf,x=kf(ex.hx??SX,i,0);return V(sg*(x-SX),-h[1]*HK,h[0]*HK)};
-   h0=rel(A,s);h1=rel(Z,Math.min(s+1,N));const h=N>1?V(...run(i=>rel(P[i],i).toArray(),N,s,t)).setLength(run(i=>rel(P[i],i).length(),N,s,t)):sl(h0,h1,t);if(ex.two)h.x=h0.x+(h1.x-h0.x)*t;const e=Math.max(0,h.clone().normalize().dot(up));
-   if(e>.2){const c=wq(B['Clavicle_'+S]);c.premultiply(new T.Quaternion().setFromAxisAngle(V(0,0,1).applyQuaternion(lean),sg*(e-.2)*28*D));setW(B['Clavicle_'+S],c)}
+   const h=HS[S];
    const sh=wp(B['UpperArm_'+S]),tg=ex.hold?wp(B.Pelvis).add(V(sg*.17,.13,.13).applyQuaternion(lean)):sh.clone().add(h),tq=kv(ex.th??[.1,0,1],s,t),thv=V(-sg*tq[0],tq[1],tq[2]).normalize(),n=h.clone().normalize(),ep=kf(ex.ep??.25,s,t),pole=ex.pole?V(...kf(ex.pole[S],s,t)):V(sg*ep,n.z*1,n.y*1);
    if(!ex.pole){pole.set(sg*ep,-n.z,n.y)}
    /* hands: where they really touch. c = middle of the grip, thumb = thumb side, palm = way the palm faces */
    const holds=m.w&&m.w!=='hip'&&!(m.one&&!near)&&!(w1&&!near)&&ex.G!=='cradle',smid=wp(B.UpperArm_R).add(wp(B.UpperArm_L)).multiplyScalar(.5),pel=wp(B.Pelvis);let F=null;const fr3=(c,thumb,palm)=>{palm=palm.clone().normalize();thumb=thumb.clone().addScaledVector(palm,-thumb.dot(palm)).normalize();const d=V().crossVectors(palm,thumb).multiplyScalar(near?1:-1);return{c,thumb,palm,d}},med=V(-sg,0,0);
    if(ex.G==='horns'){let q;if(ex.ring){const g=kf(ex.ring,s,t);q=[-Math.sin(g[0]*D)*g[2],g[1],Math.cos(g[0]*D)*g[2]]}else q=kf(ex.C,s,t);const a=kf(ex.tilt,s,t)*D,bell=V(0,Math.cos(a),-Math.sin(a)),up_=name==='Goblet squat'?-1:1,K0=smid.clone().add(V(q[0],q[1],q[2]).applyQuaternion(fr?new T.Quaternion():new T.Quaternion().slerp(lean,.35)));hold_={p:K0,dn:bell.clone().multiplyScalar(up_)};F=fr3(K0.clone().add(V(sg*.081,0,0)).addScaledVector(hold_.dn,.038),bell,med)}
    if(ex.G==='cradle'){const a=h.clone().normalize(),d=a.clone().multiplyScalar(.62).addScaledVector(med,.62),pw=V(0,1,0);d.normalize();pw.addScaledVector(d,-pw.dot(d)).normalize();const th=V().crossVectors(d,pw).multiplyScalar(near?1:-1);F={c:smid.clone().add(V(0,h.y,h.z)).addScaledVector(a,ex.rch??.09).add(V(sg*.034,near?0:.003,0)),thumb:th,palm:pw,d};hold_={p:smid.clone().add(V(0,h.y,h.z)).addScaledVector(a,ex.rch??.09).add(V(0,-.0905,0)),dn:V(0,1,0)}}
-   if(ex.G==='ends'){const c=pel.clone().add(V(0,...kf(ex.off,s,t)).applyQuaternion(lean));hold_={p:c,dn:V(1,0,0)};const up2=V(0,.25,1).normalize().applyQuaternion(lean);F=fr3(c.clone().add(V(sg*.150,0,0)).addScaledVector(up2,.012),up2,med)}
+   if(ex.G==='ends'){const c=pel.clone().add(V(0,...kf(ex.off,s,t)).applyQuaternion(lean));hold_={p:c,dn:V(1,0,0)};const up2=V(0,.25,1).normalize().applyQuaternion(lean);F=fr3(c.clone().add(V(sg*.178,0,0)).addScaledVector(up2,.012),up2,med)}
    if(ex.G==='hips')F=fr3(pel.clone().add(V(sg*.168,.075,.055).applyQuaternion(lean)),V(0,1,.25),V(-sg,0,-.25));
-   const fl=ex.flat||(ex.flatL&&!near);if(fl){if(ex.flatL&&!near)tg.x=sg*.07;if(name==='Push-up'){tg.x=sg*.29;tg.z=.41}const y0=ex.flatL?(182-m.b[1])*K:0;F=fr3(V(tg.x,y0+.004,tg.z+.088),med,V(0,-1,0));if(name==='Push-up'||name==='Plank')F=fr3(V(tg.x,.004,tg.z+.088),V(-sg,0,-.12),V(0,-1,0));if(name==='Glute bridge')F=fr3(V(tg.x,.004,tg.z+.088),med,V(0,-1,0));F.c.y=y0+.0125}
+   const fl=ex.flat||(ex.flatL&&!near);if(fl){if(ex.flatL&&!near)tg.x=sg*.07;if(name==='Push-up'){tg.x=sg*.29;tg.z=.35}const y0=ex.flatL?(182-m.b[1])*K:0;F=fr3(V(tg.x,y0+.004,tg.z+.088),med,V(0,-1,0));if(name==='Push-up'||name==='Plank')F=fr3(V(tg.x,.004,tg.z+.088),V(-sg,0,-.12),V(0,-1,0));if(name==='Glute bridge')F=fr3(V(tg.x,.004,tg.z+.088),med,V(0,-1,0));F.c.y=y0+.0125}
    if(F)tg.copy(F.c).addScaledVector(F.d,-.088).addScaledVector(F.palm,-.03);if(fl)tg.y=(ex.flatL?(182-m.b[1])*K:0)+.0255;
    /* turn the hand in its own palm plane until the wrist is no more than 18 degrees sideways */
    if(F&&!fl){const pl=ex.pole?V(...kf(ex.pole[S],s,t)):V(sg*kf(ex.ep??.25,s,t),-h.clone().normalize().z,h.clone().normalize().y),lim=18*D,max=ex.G==='horns'?32*D:9;let done=0;const d0=F.d.clone();for(let z=0;z<7;z++){const q=ik(sh,tg,LU,LF,pl),fd=q.e.clone().sub(q.j).normalize();
@@ -237,19 +239,19 @@ const a=ik(sh,tg,LU,LF,pole,!F),fd=a.e.clone().sub(a.j).normalize();orient('Uppe
   const mid=grip.R.p.clone().add(grip.L.p).multiplyScalar(.5);
   if(w==='db')for(const S of['R','L']){G[S].position.copy(grip[S].p);qd(G[S],grip[S].ax)}
   if(w==='db1'&&!m.both){G.R.position.copy(grip.R.p);qd(G.R,grip.R.ax)}
-  if(hold_&&w!=='kb'){G.R.position.copy(hold_.p);qd(G.R,hold_.dn)}
-  if(w==='kb'){let at=m.one?grip.R.p:mid,dn,xx;if(hold_){at=hold_.p;dn=hold_.dn.clone();xx=V(1,0,0)}else{dn=ex.kd?V(...kv(ex.kd,s,t)):V(0,-1,0);dn.normalize();if(ex.rack){const k=ex.rack===2?1:s<N-1?0:t*t*(3-2*t),rk=grip.R.d.clone().multiplyScalar(-.60).addScaledVector(grip.R.pw,-.80);dn.lerp(rk,k).normalize()}xx=m.one?grip.R.ax.clone():V(1,0,0)}
+  G.R.scale.setScalar(w==='hip'?1.25:1);if(hold_&&w!=='kb'){G.R.position.copy(hold_.p);qd(G.R,hold_.dn)}
+  if(w==='kb'){let at=m.one?grip.R.p:mid,dn,xx;if(hold_){at=hold_.p;dn=hold_.dn.clone();xx=V(1,0,0)}else{dn=ex.kd?V(...kv(ex.kd,s,t)):V(0,-1,0);dn.normalize();if(ex.rack){const k=ex.rack===2?1:(q=>q*q*(3-2*q))(Math.min(1,Math.max(0,((s+t)/N-.62)/.35))),rk=grip.R.d.clone().multiplyScalar(-.32).addScaledVector(grip.R.pw,-.95);dn.lerp(rk,k).normalize();at=at.clone().addScaledVector(grip.R.pw,-.012*k)}xx=m.one?grip.R.ax.clone():V(1,0,0);if(ex.level)xx.lerp(V(Math.sign(xx.x)||1,0,0),kf(ex.level,s,t)).normalize()}
    dn.addScaledVector(xx,-dn.dot(xx)).normalize();const yy=dn.clone().negate(),z=V().crossVectors(xx,yy);G.kb.position.copy(at);G.kb.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(xx,yy,z))}
  }
- let cap=4,az=0,el=8,zoom=1,cen=V(0,.8,0),pts=[],dist=4,pad_=.06;
- function fit(){pts=[];gather=new T.Box3();for(const t of ex.bike?[0,.5]:[0,.25,.5,.75,1]){pose(t);for(const k in B)if(!/Clav|Spine|Pelvis/.test(k)){const p=wp(B[k]);pts.push([p,.07])}for(const S of['R','L'])pts.push([wp(B['Foot_'+S]).add(V(0,-.05,.17).applyQuaternion(wq(B['Foot_'+S]).multiply(rest['Foot_'+S].q.clone().invert()))),.05]);const h=wp(B.Head).add(V(0,.1,0).applyQuaternion(wq(B.Head).multiply(rest.Head.q.clone().invert())));pts.push([h,.13]);for(const k of['R','L','kb'])if(props[k].visible)pts.push([props[k].position.clone(),k==='kb'?.2:.12])}
+ let cap=3,az=0,el=8,zoom=1,cen=V(0,.8,0),pts=[],dist=4,pad_=.06;
+ function fit(){pts=[];gather=new T.Box3();for(const t of ex.bike?[0,.5]:[0,.25,.5,.75,1]){pose(t);for(const k in B)if(!/Clav|Spine|Pelvis/.test(k)){const p=wp(B[k]);pts.push([p,.07])}for(const S of['R','L'])pts.push([wp(B['Foot_'+S]).add(V(0,-.05,.17).applyQuaternion(wq(B['Foot_'+S]).multiply(rest['Foot_'+S].q.clone().invert()))),.05]);const h=wp(B.Head).add(V(0,.1,0).applyQuaternion(wq(B.Head).multiply(rest.Head.q.clone().invert())));pts.push([h,.13]);for(const k of['R','L','kb'])if(props[k].visible)pts.push([props[k].position.clone(),k==='kb'?.2:m.w==='dbv'?.21:.13])}
   if(ex.bike)for(const p of[[0,0,.9],[0,.67,.9],[.36,0,-.55],[-.36,0,-.55]])pts.push([V(...p),.02]);bench.updateMatrixWorld(true);if(bench.children.length){const b=new T.Box3().setFromObject(bench);for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])pts.push([V(x,y,z),.02])}
   const b=new T.Box3();for(const[p]of pts)b.expandByPoint(p);b.getCenter(cen)}
  function view(){const a=az*D,e=el*D,f=V(-Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)),rt=V().crossVectors(V(0,1,0),f).normalize(),up=V().crossVectors(f,rt);let L=1e9,H=-1e9,Bt=1e9,U=-1e9;for(const[p,r]of pts){const x=p.dot(rt),y=p.dot(up);L=Math.min(L,x-r);H=Math.max(H,x+r);Bt=Math.min(Bt,y-r);U=Math.max(U,y+r)}
   /* everyone is drawn at the same size: a 2.1 m tall frame, larger only when a lift needs it */
   const as=cam.right_,w=H-L,h=U-Bt,fr=Math.max(2.28,h*1.14,w*1.08/as),cx=(L+H)/2,cy=h<1.35?(Bt+U)/2:Bt-.07*fr+fr/2;cam.top=fr/2;cam.bottom=-fr/2;cam.left=-fr*as/2;cam.right=fr*as/2;cam.updateProjectionMatrix();cam.position.set(0,0,0).addScaledVector(rt,cx).addScaledVector(up,cy).addScaledVector(f,12);cam.up.set(0,1,0);cam.lookAt(cam.position.clone().sub(f))}
  function resize(){const w=size?.[0]||size||canvas.clientWidth,h=size?.[1]||size||canvas.clientHeight;if(!w||!h)return;R.setPixelRatio(size?1:Math.min(cap,devicePixelRatio*2));R.setSize(w,h,false);cam.right_=w/h;view()}
- const api={set(n,main,also){name=n;m={...(FIG.M[n]??{P:[{}]})};ex=E[n]??{};if(ex.props)Object.assign(m,ex.props);az=ex.az??35;el=ex.el??9;zoom=1;setBench(m);if(!ex.bike&&!ex.body&&!m.front&&m.P[0].f&&name!=='Side plank'){m.P=m.P.map(p=>({...p}));const N=m.P.length;m.P.forEach((p,k)=>{if(Math.abs(p.a)>14)return;for(let z=0,up=0;z<60;z++){pose(N<2?0:k/(N-1));let lo=9,hi=0;for(const S of['R','L']){const f=wp(B['Thigh_'+S]).distanceTo(wp(B['Foot_'+S]))/(LT+LS);lo=Math.min(lo,f);hi=Math.max(hi,f)}if(hi>(ex.soft??.9945)){p.y+=.25;up=1;continue}if(up||lo<.90||hi>(ex.soft??.9945)-.0035)break;p.y-=.25}})}fit();gb=ROAM.includes(name)?null:gather;gather=null;resize()},draw(t){pose(t);R.render(sc,cam)},shadow(v){sh.visible=v},get spins(){return!!ex.bike},slower(){if(cap<=1)return;cap-=.5;resize()},
+ const api={set(n,main,also){name=n;m={...(FIG.M[n]??{P:[{}]})};ex=E[n]??{};if(ex.props)Object.assign(m,ex.props);az=ex.az??35;el=ex.el??9;zoom=1;setBench(m);if(!ex.bike&&!ex.body&&!m.front&&m.P[0].f&&name!=='Side plank'){m.P=m.P.map(p=>({...p}));const N=m.P.length;m.P.forEach((p,k)=>{if(Math.abs(p.a)>14)return;for(let z=0,up=0;z<60;z++){pose(N<2?0:k/(N-1));let lo=9,hi=0;for(const S of['R','L']){const f=wp(B['Thigh_'+S]).distanceTo(wp(B['Foot_'+S]))/(LT+LS);lo=Math.min(lo,f);hi=Math.max(hi,f)}if(hi>(ex.soft??.9965)){p.y+=.25;up=1;continue}if(up||lo<.90||hi>(ex.soft??.9965)-.0035)break;p.y-=.25}})}if(m.front)for(let z=0;z<60;z++){pose(0);const f=wp(B.Thigh_R).distanceTo(wp(B.Foot_R))/(LT+LS);if(f>=.9955)break;m.sy=(m.sy??100)-.25}fit();gb=ROAM.includes(name)?null:gather;gather=null;resize()},draw(t){pose(t);R.render(sc,cam)},shadow(v){sh.visible=v},get spins(){return ex.bike?.0014:m.cyc?.0009:0},slower(){if(cap<=1)return;cap-=.5;resize()},
 turn(dx,dy){az-=dx*.5;el=Math.max(-4,Math.min(60,el+dy*.35));view()},resize,dispose(){R.dispose()},get angle(){return[az,el]},dbg:{bikeG,SH,B,wp,LOG,props,HD,bench}};
  return api}
 export{E};
