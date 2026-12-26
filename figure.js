@@ -31,6 +31,16 @@ const E={
 'Kettlebell overhead press':{h:[[14,3],[15,-11],[11,-29],[0,-51]],LP:[[.05,-.5,.03],[.05,-.5,.03],[.05,-.5,.03],[.05,-.5,.03]],hx:[.23,.28,.30,.21],sx:.15,ep:[.25,.8,.8,.3],th:[[.5,0,-.85],[.7,0,-.7],[.9,0,-.45],[.95,0,-.3]],rack:2,az:72},
 'Kettlebell halo':{P:[[-.1,-.1,.2],[-.1,.2,.05],[-.1,.15,-.2]],sx:.15,G:'horns',ring:[[0,-.13,.26],[90,.15,.30],[180,.17,.25]],pole:{R:[[-.5,-.9,0],[-1,-.5,0],[-.8,.5,.8]],L:[[.5,-.9,0],[.7,-.4,1],[1.1,.3,.8]]},tilt:[20,95,180],ep:[.5,1.7,.8],az:60,el:23},
 'Kettlebell swing':{h:[[-36.5,30.3],[-24,40.8],[2,47.4],[34,33],[46.8,7.5]],hx:.041,sx:.22,toe:16,two:1,kd:[[0,-.5,-1],[0,-1,-.75],[0,-1,-.05],[0,-1,.8],[0,-.25,1]],az:36},
+'Hammer curl':{hx:[.32,.31,.28],th:[[0,0,1],[0,1,.15],[0,.25,-1]],az:48},
+'Dumbbell thruster':{hx:[.27,.27,.27,.25],th:[[.35,0,-1],[.35,0,-1],[.35,0,-1],[.5,0,-1]],ep:[.35,.35,.35,.5],sx:.19,toe:20,head:[0,-15],az:40},
+'Goblet reverse lunge':{hx:.05,toes:1,lift:[0,.07,.015,0,0,0],ep:.35,G:'horns',C:[[0,-.03,.168],[0,-.03,.168]],tilt:[10,10],az:26},
+'Single-leg deadlift':{hx:.29,th:[.3,0,1],sx:.075,head:[0,-20],az:26},
+'Triceps kickback':{hx:[.26,.26],th:[[0,0,1],[0,-1,.15]],ep:.05,sx:.13,az:28},
+'Single-leg calf raise':{hx:.29,sx:.07,az:22,el:5},
+'Farmer carry':{hx:.33,az:42,soft:.988},
+'Kettlebell row':{h:[[4,49],[-6,27]],hx:.041,sx:.14,ep:[.3,.9],two:1,az:36},
+'Kettlebell dead bug':{hx:.05,az:32,el:18,ep:.3,G:'horns',C:[[0,.425,.26],[0,.425,.26]],tilt:[0,0]},
+'Kettlebell march':{hx:.33,sx:.09,az:52,soft:.992},
 'March on the spot':{soft:.992,hx:.29,ep:.7,az:60},
 'Well done':{sx:.13,az:68,P:[[.2,.33,.1],[.15,.44,.05]],LP:[[.1,-.49,.04],[.11,-.48,.03]],fist:'R',pole:{R:[[-1,-.3,.2],[-1,-.2,.2]],L:[[.3,0,-1],[.3,0,-1]]},th:[-.6,0,-.8],ep:.3},
 'Breathe':{hx:.32,sx:.12,az:60},
@@ -141,7 +151,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 p=(iM*vec4(vW,1.))
   for(const S of['R','L']){const G=SH[S];G.updateWorldMatrix(true,false);const a=G.localToWorld(V(0,0,ZB)),h=G.localToWorld(V(0,0,.05)),d=V(0,0,1).applyQuaternion(wq(G)),t=G.userData.b>.05,yaw=Math.atan2(d.x,d.z);if(a.y<.03&&name!=='Side plank'){const c=t?a.clone().add(V(Math.sin(yaw)*.045,0,Math.cos(yaw)*.045)):a.clone().lerp(h,.45);add(c.x,c.z,.066,t?.075:.175,yaw)}
    const g=HD[S].o.visible?HD[S].o:HD[S].f,p=V(0,-.01,0).applyMatrix4(g.matrix);if(p.y<.08)add(p.x,p.z,.062,.105);else if(top&&g===HD[S].o&&Math.abs(p.y-top.max.y)<.06&&Math.abs(p.x)<.16&&p.z>top.min.z&&p.z<top.max.z){const o=TP[k++];o.visible=true;o.position.set(p.x,top.max.y+.001,p.z);o.scale.set(.058,1,.098)}const el=wp(B['ForeArm_'+S]);if(el.y<.07){if(p.y<.08)add((el.x+p.x)/2,(el.z+p.z)/2,.05,.05+Math.hypot(p.x-el.x,p.z-el.z)/2,Math.atan2(p.x-el.x,p.z-el.z));else add(el.x,el.z,.055,.065)}}}
  /* one floor shadow for the whole movement, unless the feet travel */
- const ROAM=['Reverse lunge','Step-up','Suitcase carry','Walk','March on the spot'];let gb=null,gather=null;
+ const ROAM=['Reverse lunge','Step-up','Suitcase carry','Farmer carry','Goblet reverse lunge','Walk','March on the spot'];let gb=null,gather=null;
  function ground(){patch();let b=new T.Box3();for(const S of['R','L']){for(const[n,h]of[['Foot_',.2],['Hand_',.16],['Shin_',.16],['ForeArm_',.13]]){const p=wp(B[n+S]);if(p.y<h){b.expandByPoint(p);if(/Hand/.test(n))b.expandByPoint(p.clone().add(V(0,0,.13)))}}const q=wp(B['Foot_'+S]).add(V(0,-.05,.17).applyQuaternion(wq(B['Foot_'+S]).multiply(rest['Foot_'+S].q.clone().invert())));if(q.y<.12)b.expandByPoint(q)}for(const n of['Pelvis','Spine_Upper','Head']){const p=wp(B[n]);if(p.y<.3){b.expandByPoint(p);if(n==='Head')b.expandByPoint(p.add(V(0,0,-.16)))}}if(bench.children.length){bench.updateMatrixWorld(true);b.union(new T.Box3().setFromObject(bench))}if(ex.bike){b.expandByPoint(V(-.2,0,-.5));b.expandByPoint(V(.2,0,.85))}if(b.isEmpty())b.expandByPoint(wp(B.Foot_L));if(gather)gather.union(b);else if(gb)b=gb;const c=b.getCenter(V()),s=b.getSize(V());sh.position.set(c.x,0,c.z);sh.scale.set(Math.max(.19,s.x/2*1.12+.13),1,Math.max(.22,s.z/2*1.08+.13))}
  /* ---- equipment ---- */
  const iron=FM.steel,chrome=FM.leg,pad=FM.pad,frameM=FM.leg,grind=FM.kit,grindK=FM.kit,grip_=FM.steel,msh=(g,m)=>new T.Mesh(g,m);
@@ -189,7 +199,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 p=(iM*vec4(vW,1.))
   let sh=wp(B.UpperArm_L),e=V(sh.x,.045,sh.z);limb('L',sh,e,e.clone().add(V(-.7,.03,1)),V(1,0,0),V(0,-1,0));orient('Hand','L',V(-.7,-.02,1),V(0,-1,0));curl('L',.9);fst.L=1;sh=wp(B.UpperArm_R);limb('R',sh,sh.clone().add(V(0,1,0)),sh.clone().add(V(0,2,0)),V(1,0,0),V(1,0,0))}
  const fst={R:0,L:0},LOG={};let hold_=null;
  const HV=[];B.Head.updateWorldMatrix(true,true);B.Head.traverse(o=>{if(!o.isMesh)return;const a=o.geometry.attributes.position,M=B.Head.matrixWorld.clone().invert().multiply(o.matrixWorld);for(let i=0;i<a.count;i+=5)HV.push(V().fromBufferAttribute(a,i).applyMatrix4(M))});
- const LIE=['Dumbbell bench press','Dumbbell pullover','Floor press','Dead bug','Glute bridge','Hip thrust'],lowH=()=>{B.Neck.updateWorldMatrix(true,true);let y=9;const q=V();for(const v of HV)y=Math.min(y,q.copy(v).applyMatrix4(B.Head.matrixWorld).y);return y};
+ const LIE=['Dumbbell bench press','Dumbbell pullover','Floor press','Dead bug','Kettlebell dead bug','Glute bridge','Hip thrust'],lowH=()=>{B.Neck.updateWorldMatrix(true,true);let y=9;const q=V();for(const v of HV)y=Math.min(y,q.copy(v).applyMatrix4(B.Head.matrixWorld).y);return y};
  function restHead(tt){if(!LIE.includes(name)||name==='Hip thrust')return;const want=(m.b?(182-m.b[1])*K:0)-.004,n0=wq(B.Neck).clone(),h0=wq(B.Head).clone(),ax=V(1,0,0),go=w=>{setW(B.Neck,new T.Quaternion().setFromAxisAngle(ax,w).multiply(n0));setW(B.Head,new T.Quaternion().setFromAxisAngle(ax,w*.45).multiply(h0))};let a=-75*D,b=40*D;for(let i=0;i<11;i++){const w=(a+b)/2;go(w);lowH()>want?b=w:a=w}let k=name==='Hip thrust'?Math.max(0,Math.min(1,(tt-.2)/.8)):1;k=k*k*(3-2*k);if(k<1)go((a+b)/2*k);RH=(a+b)/2/D}
  let RH=0;
  function pose(tt){fst.R=fst.L=0;pose_(tt);restHead(tt);hand('R',fst.R);hand('L',fst.L);wrap_();ground()}
@@ -217,7 +227,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 p=(iM*vec4(vW,1.))
    if(!ex.pole){pole.set(sg*ep,-n.z,n.y)}
    /* hands: where they really touch. c = middle of the grip, thumb = thumb side, palm = way the palm faces */
    const holds=m.w&&m.w!=='hip'&&!(m.one&&!near)&&!(w1&&!near)&&ex.G!=='cradle',smid=wp(B.UpperArm_R).add(wp(B.UpperArm_L)).multiplyScalar(.5),pel=wp(B.Pelvis);let F=null;const fr3=(c,thumb,palm)=>{palm=palm.clone().normalize();thumb=thumb.clone().addScaledVector(palm,-thumb.dot(palm)).normalize();const d=V().crossVectors(palm,thumb).multiplyScalar(near?1:-1);return{c,thumb,palm,d}},med=V(-sg,0,0);
-   if(ex.G==='horns'){let q;if(ex.ring){const g=kf(ex.ring,s,t);q=[-Math.sin(g[0]*D)*g[2],g[1],Math.cos(g[0]*D)*g[2]]}else q=kf(ex.C,s,t);const a=kf(ex.tilt,s,t)*D,bell=V(0,Math.cos(a),-Math.sin(a)),up_=name==='Goblet squat'?-1:1,K0=smid.clone().add(V(q[0],q[1],q[2]).applyQuaternion(fr?new T.Quaternion():new T.Quaternion().slerp(lean,.35)));hold_={p:K0,dn:bell.clone().multiplyScalar(up_)};F=fr3(K0.clone().add(V(sg*.081,0,0)).addScaledVector(hold_.dn,.038),bell,med)}
+   if(ex.G==='horns'){let q;if(ex.ring){const g=kf(ex.ring,s,t);q=[-Math.sin(g[0]*D)*g[2],g[1],Math.cos(g[0]*D)*g[2]]}else q=kf(ex.C,s,t);const a=kf(ex.tilt,s,t)*D,bell=V(0,Math.cos(a),-Math.sin(a)),up_=/^Goblet/.test(name)?-1:1,K0=smid.clone().add(V(q[0],q[1],q[2]).applyQuaternion(fr?new T.Quaternion():new T.Quaternion().slerp(lean,.35)));hold_={p:K0,dn:bell.clone().multiplyScalar(up_)};F=fr3(K0.clone().add(V(sg*.081,0,0)).addScaledVector(hold_.dn,.038),bell,med)}
    if(ex.G==='cradle'){const a=h.clone().normalize(),d=a.clone().multiplyScalar(.62).addScaledVector(med,.62),pw=V(0,1,0);d.normalize();pw.addScaledVector(d,-pw.dot(d)).normalize();const th=V().crossVectors(d,pw).multiplyScalar(near?1:-1);F={c:smid.clone().add(V(0,h.y,h.z)).addScaledVector(a,ex.rch??.09).add(V(sg*.034,near?0:.003,0)),thumb:th,palm:pw,d};hold_={p:smid.clone().add(V(0,h.y,h.z)).addScaledVector(a,ex.rch??.09).add(V(0,-.0905,0)),dn:V(0,1,0)}}
    if(ex.G==='ends'){const c=pel.clone().add(V(0,...kf(ex.off,s,t)).applyQuaternion(lean));hold_={p:c,dn:V(1,0,0)};const up2=V(0,.25,1).normalize().applyQuaternion(lean);F=fr3(c.clone().add(V(sg*.178,0,0)).addScaledVector(up2,.012),up2,med)}
    if(ex.G==='hips')F=fr3(pel.clone().add(V(sg*.168,.075,.055).applyQuaternion(lean)),V(0,1,.25),V(-sg,0,-.25));
