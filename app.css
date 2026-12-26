@@ -22,7 +22,7 @@ nav svg{width:22px;height:22px;flex:none}nav a[aria-current]{color:var(--ink);ba
 
 /* controls */
 button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:14px;border:0;background:var(--fill);padding:8px 14px}
-select,input{width:100%}button{cursor:pointer;font-weight:600;border-radius:99px;padding-inline:18px;transition:transform .12s,background .2s}button:active{transform:scale(.97)}button:disabled{opacity:.35;cursor:default}
+select,input{width:100%}button{cursor:pointer;font-weight:600;border-radius:99px;padding-inline:18px;transition:transform .12s}button:active{transform:scale(.97)}button:disabled{opacity:.35;cursor:default}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px;min-height:26px;height:26px;padding:0;flex:none;border-radius:8px;background:var(--fill) center/18px no-repeat;box-shadow:inset 0 0 0 1.5px var(--soft);cursor:pointer}input[type=checkbox]:checked{background-color:var(--btn);box-shadow:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230b0f24' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 9.500 3.300 3.300L14 6'/%3E%3C/svg%3E")}
 input[type=checkbox].sw{width:51px;height:31px;min-height:31px;border-radius:99px;background:radial-gradient(circle at 15.5px 50%,#fff 12.5px,#0000 13.5px),var(--track);box-shadow:none;transition:none}input[type=checkbox].sw:checked{background:radial-gradient(circle at 35.5px 50%,#fff 12.5px,#0000 13.5px),var(--btn)}
 select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237f89b5' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.500 6 4.500 4.500L12.500 6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:16px}
@@ -218,3 +218,17 @@ td:first-child{padding-right:14px}.hc+*,.card td:first-child:not(:only-child){wh
 @media(orientation:landscape) and (max-height:500px){.act{right:var(--mr,34px);width:var(--aw,calc(54vw - 46px));max-width:none}.kgw button{width:46px;min-height:46px}.kgw .kgp{min-height:46px;font-size:26px}.gx .kgs{gap:4px}.gx .aim{min-height:36px;margin:0}.gx .aim button{min-height:36px}}
 .a2h ol+p+button{margin-top:4px}
 @media(orientation:landscape) and (max-height:500px){.gx h1+.soft,.gx h1+p{display:none}}
+
+.adp{background:var(--card);border-radius:20px;padding:18px 20px;display:grid;gap:6px;max-width:760px}.adp b{font-size:18px;letter-spacing:-.01em}.adp p{color:var(--soft)}
+
+.adp .row{gap:10px;margin-top:8px}.ask{border:2px solid var(--hot)}
+.list>.rte{padding:0 20px 0 0;gap:0}.rtb{flex:1;display:flex;align-items:center;gap:14px;text-align:left;background:none!important;padding:16px 0 16px 20px;border-radius:0;font-weight:400;color:var(--ink);min-width:0}.rtb>i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.rtb[aria-pressed=true]>i{background:var(--btn);border-color:var(--btn);color:var(--on)}.rtb>i svg{margin:0}.rte .go{padding:14px 0 14px 14px;text-decoration:none}
+.rtn{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:14px}.rtn b{font-size:20px;letter-spacing:-.015em}
+.eq summary{justify-content:space-between;color:var(--ink);line-height:1.35;padding-block:6px}.eq summary::after{content:"Change";color:var(--act)}.eq[open] summary::after{content:"Close"}.eq small{font-weight:400}.eq .g h3{margin-bottom:-6px}
+
+::placeholder{color:var(--soft);opacity:1}.wi td:last-child{text-align:right}
+@media(min-width:901px){.chips{flex-wrap:wrap;overflow:visible}}
+@media(min-width:701px){.mus .st{aspect-ratio:auto;min-height:480px;max-height:none;height:100%}}
+.adp{max-width:none;border-radius:var(--r);padding:20px 22px}.adp p{text-wrap:pretty;max-width:70ch}
+.rnow.fe .rtg{font-size:40px;letter-spacing:-.035em}.eq summary{gap:20px}
+@media(max-width:350px){.rnow.fe .rtg{font-size:30px}}
