@@ -3,7 +3,7 @@ import * as T from 'three';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),K=.01142,HK=.0102,D=Math.PI/180;
 /* what the flat drawing cannot say: hand width (hx), stance (sx), toes out, elbow flare (ep), palm turn (tw), camera angle (az), head pitch (hp) */
 const E={
-'Goblet squat':{hx:.05,sx:.2,toe:24,ep:.35,head:[0,-15],G:'horns',C:[[0,-.03,.168],[0,-.06,.095]],tilt:[10,10],az:34},
+'Goblet squat':{hx:.05,sx:.2,toe:24,ep:.35,head:[0,-15],G:'horns',C:[[0,.05,.168],[0,.03,.11]],tilt:[10,10],az:34},
 'Dumbbell bench press':{hx:[.25,.37],ep:.8,th:[1,0,0],sx:.2,head:[-6,-6],az:36,el:20},
 'One-arm row':{hx:[.27,.31],sx:.14,az:28,flatL:1,head:[-14,-14]},
 'Romanian deadlift':{h:[[13,49.2],[-6,49.6]],hx:.30,th:[1,0,.2],sx:.13,az:28},
@@ -33,7 +33,7 @@ const E={
 'Kettlebell swing':{h:[[-36.5,30.3],[-24,40.8],[2,47.4],[34,33],[46.8,7.5]],hx:.041,sx:.22,toe:16,two:1,kd:[[0,-.5,-1],[0,-1,-.75],[0,-1,-.05],[0,-1,.8],[0,-.25,1]],az:36},
 'Hammer curl':{hx:[.32,.31,.28],th:[[0,0,1],[0,1,.15],[0,.25,-1]],az:48},
 'Dumbbell thruster':{hx:[.27,.27,.27,.25],th:[[.35,0,-1],[.35,0,-1],[.35,0,-1],[.5,0,-1]],ep:[.35,.35,.35,.5],sx:.19,toe:20,head:[0,-15],az:40},
-'Goblet reverse lunge':{hx:.05,toes:1,lift:[0,.07,.015,0,0,0],ep:.35,G:'horns',C:[[0,-.03,.168],[0,-.03,.168]],tilt:[10,10],az:26},
+'Goblet reverse lunge':{hx:.05,toes:1,lift:[0,.07,.015,0,0,0],ep:.35,G:'horns',C:[[0,.05,.168],[0,.05,.168]],tilt:[10,10],az:26},
 'Single-leg deadlift':{hx:.29,th:[.3,0,1],sx:.075,head:[0,-20],az:26},
 'Triceps kickback':{hx:[.26,.26],th:[[0,0,1],[0,-1,.15]],ep:.05,sx:.13,az:28},
 'Single-leg calf raise':{hx:.29,sx:.07,az:22,el:5},
