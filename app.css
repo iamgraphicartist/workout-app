@@ -351,3 +351,5 @@ h1,h2,h3,.lnk,.agd b,.line b{overflow-wrap:anywhere}.line>b{text-align:right}
 button:disabled{opacity:.4}
 .line>span:first-child:has(+b){flex:none;max-width:60%}@media(max-width:700px){.big .btns:has(.sec2){display:grid;grid-template-columns:1fr}}
 @media(max-width:350px){.btns:has(.sec2){display:grid;grid-template-columns:1fr}}
+.hd{flex-wrap:wrap}.hd h2,.row.sp>h2,.tt_{overflow-wrap:break-word}.hd h2{flex:0 1 auto;min-width:min-content}
+@media(max-width:700px){body:not(.gd) #toast:not(dialog *){bottom:auto;top:calc(10px + var(--safe-t,env(safe-area-inset-top,0px)))}}
