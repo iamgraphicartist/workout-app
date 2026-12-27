@@ -393,3 +393,7 @@ body.gd .one .did .ib.tip{background:#111114;color:#fff}
 body.gd #main .one .hd_ h1{height:calc(40px*var(--ts));line-height:calc(40px*var(--ts))}.one .did p{line-height:1.25}
 @media(min-width:701px) and (min-height:501px){body.gd #main .gx.one{align-items:center}body.gd #main .one>.g{padding-bottom:90px}}
 @media(orientation:landscape) and (max-height:500px){body.gd #main .one>.g{gap:0}.one .zone{--zh:176px}.one .hd_ p{height:24px}.one .dial{grid-template-columns:52px minmax(0,1fr) 52px}body.gd .one .dial>.ib,body.gd .one .did .ib{width:48px;height:48px;min-height:48px}.one .d-kg .dl button{height:58px;font-size:56px}body.gd .one .tm .huge{font-size:56px}.one .did{margin-top:4px}body.gd .one .rw button{width:44px;height:44px;min-height:44px}.one .goal{margin-top:2px;display:flex;gap:8px;justify-content:center;align-items:baseline}.one .goal b{font-size:30px}.one .aim{min-height:30px!important}body.gd .one .tm .lead{font-size:64px}body.gd .one .tm>.clk>.big{font-size:84px}.act.one_ .two_{display:none}body.gd #main .one>.st .live{height:100%!important}}
+
+.one .gl2{max-width:320px;margin:auto}
+@media(max-width:700px){body.sub_:not(.gd) #top{display:none}body:not(.gd):not(.sub_) #top::before{content:"";position:fixed;inset:auto 0 0;height:calc(104px + var(--safe));background:linear-gradient(#0000,var(--bg) 85%);pointer-events:none;z-index:-1}}
+@media(max-width:700px) and (min-height:701px){.hero:has(.week){min-height:calc(100svh - 150px - var(--safe))}}
