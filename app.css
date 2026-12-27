@@ -504,3 +504,5 @@ label.btn{display:grid;place-items:center;min-height:56px;border-radius:99px;fon
 @media(max-width:360px){.wk:has(>[id^=hw][data-a=x]){grid-template-columns:56px minmax(0,1fr) 28px}.mob2 button{grid-template-columns:1fr}.mst{grid-template-columns:1fr}.mst div{grid-template-columns:1fr auto;align-items:baseline}.mst small{grid-column:1/-1}.wus{margin-top:-4px;font-size:calc(16px*var(--ts))!important}}
 .aw>div{align-content:start}.aw small{line-height:1.35}
 .aim.a2{display:grid;gap:2px;justify-items:center;text-align:center}.aim.a2 b{font-weight:600;color:var(--ink)}.gd .aim.a2 b{color:#111114}
+/* small phones: the route stays clear of the buttons */
+@media(max-height:600px){#bp{display:none}}
