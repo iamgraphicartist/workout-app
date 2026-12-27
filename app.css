@@ -474,7 +474,7 @@ nav{width:min(calc(100vw - 24px),372px)!important}nav a{flex:1 1 0!important;wid
 .cgd .on{background:linear-gradient(var(--w1),var(--w2));color:#111114;font-weight:700}
 .cgd .pl{box-shadow:inset 0 0 0 1.5px var(--soft)}.cgd .now{color:var(--act);font-weight:700}
 .nt_ .soft{white-space:pre-line;overflow-wrap:anywhere}
-.film b{white-space:normal!important}.big small{font-size:.5em;font-weight:600}.cgd .on,.cgd>b{min-height:0;width:40px;height:40px;margin:2px 0}.cgd .on::after{content:"";position:absolute;inset:-2px}.cgd .on{position:relative}
+.film b{white-space:normal!important}.big:not(html) small{font-size:.5em;font-weight:600}.cgd .on,.cgd>b{min-height:0;width:40px;height:40px;margin:2px 0}.cgd .on::after{content:"";position:absolute;inset:-2px}.cgd .on{position:relative}
 @media(max-width:700px){.sec .chips{position:static}}
 #ch{height:220px!important}#amu,#wkr{justify-self:start;text-align:left;padding-left:0;min-height:44px}
 .card>.bar i{background:var(--ink)!important}
@@ -489,7 +489,7 @@ nav{width:min(calc(100vw - 24px),372px)!important}nav a{flex:1 1 0!important;wid
 .aw>div{display:grid;justify-items:center;text-align:center;gap:2px;font-weight:600;line-height:1.25}.md{width:112px;height:112px;margin-bottom:6px;filter:drop-shadow(0 8px 8px #0000002e)}.no .md{filter:none}.md text{font-size:30px;font-weight:750;letter-spacing:-.04em;text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}.aw small{font-weight:400;font-size:calc(15px*var(--ts));color:var(--soft)}
 .mob2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mob2 button{display:grid;grid-template-columns:1fr auto;align-items:end;text-align:left;padding:14px 18px 16px;border-radius:26px;background:linear-gradient(var(--w1),var(--w2));color:#111114}.mob2 img{grid-column:1/-1;width:100%;aspect-ratio:1.25;object-fit:contain}.mob2 b{font-size:calc(20px*var(--ts))}
 .mcue{min-height:4.4em;max-width:none!important;padding-inline:8px}.wus{margin-top:2px}
-.msl{display:grid}.msl>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.msl>div>span:first-child{display:grid;gap:2px}.msl .big{font-size:28px;white-space:nowrap}.msl .big small{font-size:calc(15px*var(--ts));color:var(--soft);font-weight:500;letter-spacing:0}
+.msl{display:grid}.msl>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.msl>div>span:first-child{display:grid;gap:2px}.msl .big{font-size:28px;white-space:nowrap}.msl .big:not(html) small{font-size:calc(15px*var(--ts));color:var(--soft);font-weight:500;letter-spacing:0}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}.mrow>span:first-child{display:grid;gap:2px}.mrow small{font-size:calc(14px*var(--ts));color:var(--soft);line-height:1.3}.mu{flex:none;display:flex;align-items:center;gap:8px}.mu input{width:92px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.mu i{font-style:normal;color:var(--soft);width:22px}
 .pvs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--fill);border-radius:14px;padding:4px}.pvs button{background:none;min-height:44px;border-radius:11px}.pvs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0002}
 .ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ph2.o1{grid-template-columns:minmax(0,240px);justify-content:center}.phf{display:grid;gap:6px;justify-items:center;text-align:center}.phf button{padding:0;width:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--fill)}.phf img{width:100%;height:100%;object-fit:cover;display:block}.phd{width:100%}.phd select{width:100%;text-align:center;font-weight:650;min-height:44px}
@@ -506,3 +506,10 @@ label.btn{display:grid;place-items:center;min-height:56px;border-radius:99px;fon
 .aim.a2{display:grid;gap:2px;justify-items:center;text-align:center}.aim.a2 b{font-weight:600;color:var(--ink)}.gd .aim.a2 b{color:#111114}
 /* small phones: the route stays clear of the buttons */
 @media(max-height:600px){#bp{display:none}}
+/* a new medal on the finish screen */
+.nmd>div{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:8px}.nmd>div>div{display:grid;justify-items:center;text-align:center;gap:2px;flex:1 1 96px;line-height:1.25;animation:nmd .6s cubic-bezier(.2,1.4,.4,1) both}.nmd>div>div:nth-child(2){animation-delay:.12s}@keyframes nmd{from{opacity:0;transform:scale(.6)}}@media(prefers-reduced-motion:reduce){.nmd>div>div{animation:none}}
+.brl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.top_ .tt_,.top_ h1{white-space:nowrap}
+@media(max-width:360px){.top_ .tt_{font-size:28px}#brf .grp>.f{padding:0 14px;gap:8px}#brf .grp input{max-width:none}}
+#rdn{color:var(--ink);margin-bottom:14px}
+.day i.bk_d{width:12px;height:2px;border-radius:1px;background:currentColor;opacity:.55}
