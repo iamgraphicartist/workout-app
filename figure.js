@@ -38,7 +38,7 @@ const E={
 'Triceps kickback':{hx:[.26,.26],th:[[0,0,1],[0,-1,.15]],ep:.05,sx:.13,az:28},
 'Single-leg calf raise':{hx:.29,sx:.07,az:22,el:5},
 'Farmer carry':{hx:.33,az:42,soft:.988},
-'Kettlebell row':{h:[[4,49],[-6,27]],hx:.041,sx:.14,ep:[.3,.9],two:1,az:36},
+'Kettlebell row':{h:[[4,49],[-12,20]],hx:.041,sx:.14,ep:[.3,.9],two:1,az:36},
 'Kettlebell dead bug':{hx:.05,az:32,el:18,ep:.3,G:'horns',C:[[0,.425,.26],[0,.425,.26]],tilt:[0,0]},
 'Kettlebell march':{hx:.33,sx:.09,az:52,soft:.992},
 'March on the spot':{soft:.992,hx:.29,ep:.7,az:60},
